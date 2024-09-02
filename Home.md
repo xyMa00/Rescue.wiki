@@ -1,1 +1,105 @@
-Welcome to the Rescue wiki!
+# Ressac: Resnet based single-cell ATAC-seq clustering
+<!--- [[png/RES_ATACseq_model.png]]-->
+[[png/Ressac_model.png]]
+
+## Installation  
+
+Ressac neural network is implemented in [Pytorch](https://pytorch.org/) framework.  
+Running Ressac on CUDA is recommended if available.   
+	
+#### install from GitHub
+
+	git clone git@github.com:xyMa00/bio_z7.git
+	cd Res_ATACseq_all
+	python setup.py install
+    
+Installation only requires a few minutes.  
+
+## Quick Start
+
+#### Input
+* either a **count matrix file**:  
+	* row is peak and column is barcode, in **txt** / **tsv** (sep=**"\t"**) or **csv** (sep=**","**) format
+* or a **folder** contains **three files**:   
+	* **count file**: count in **mtx** format, filename contains key word **"count"** / **"matrix"**    
+	* **peak file**: 1-column of peaks **chr_start_end**, filename contains key word **"peak"**  
+	* **barcode file**: 1-column of barcodes, filename contains key word **"barcode"**
+
+#### Run
+with known cluster number k:  
+
+    SCALE.py -d [input] -k [k]
+
+with estimated cluster number k by SCALE if k is unknown: 
+
+    SCALE.py -d [input]
+
+#### Output
+Output will be saved in the output folder including:
+* **model.pt**:  saved model to reproduce results cooperated with option --pretrain
+* **tsne_louvain.png**:  clustering result of louvain by tsne.
+* **umap_louvain.png**:  clustering result of louvain by umap.
+* **tsne_leiden.png**:  clustering result of leiden by tsne.
+* **umap_leiden.png**:  clustering result of leiden by umap.
+
+#### Imputation  
+Get binary imputed data in folder **binary_imputed** with option **--binary** (recommended for saving storage)
+
+    SCALE.py -d [input] --binary  
+    
+or get numerical imputed data in file **imputed_data.txt** with option **--impute**
+
+    SCALE.py -d [input] --impute
+     
+#### Useful options  
+* save results in a specific folder: [-o] or [--outdir] 
+* filter rare peaks if the peaks quality if not good or too many, default is 0.01: [-x]
+* filter low quality cells by valid peaks number, default 100: [--min_peaks]  
+* modify the initial learning rate, default is 0.002: [--lr]  
+* change the batch size, default is 32: [--batch_size]
+* change iterations by watching the convergence of loss, default is 30000: [-i] or [--max_iter]  
+* change random seed for parameter initialization, default is 18: [--seed]
+* binarize the imputation values: [--binary]
+	
+#### Note    
+If come across the nan loss, 
+* try another random seed
+* filter peaks with harsher threshold like -x 0.04 or -x 0.06
+* change the initial learning rate to 0.0002 
+	
+
+#### Help
+Look for more usage of SCALE
+
+	SCALE.py --help 
+
+Use functions in SCALE packages.
+
+	import scale
+	from scale import *
+	from scale.plot import *
+	from scale.utils import *
+	
+#### Running time
+<!--- 
+<p float="left">
+  <img src="https://github.com/jsxlei/SCALE/wiki/png/runtime.png" width="350" />
+  <img src="https://github.com/jsxlei/SCALE/wiki/png/memory.png" width="350" /> 
+</p>
+-->
+#### Data availability
+<!---  
+Download all the **provided datasets** [[Download]](https://cloud.tsinghua.edu.cn/d/eb4371c556bc46ef8516/) 
+-->
+## Tutorial
+
+
+**[Tutorial Forebrain](https://github.com/xyMa00/bio_z7/tree/main/Ressac/wiki/Forebrain)**   Run SCALE on dense matrix **Forebrain** dataset (k=8, 2088 cells)
+	
+**[Tutorial Mouse Atlas](https://github.com/xyMa00/bio_z7/tree/main/Ressac/wiki/Mouse-Atlas)**   Run SCALE on sparse matrix **Mouse Atlas** dataset (k=30, ~80,000 cells)
+
+
+## Reference
+<!---  
+Lei Xiong, Kui Xu, Kang Tian, Yanqiu Shao, Lei Tang, Ge Gao, Michael Zhang, Tao Jiang & Qiangfeng Cliff Zhang. SCALE method for single-cell ATAC-seq analysis via latent feature extraction. Nature Communications, (2019). https://www.nature.com/articles/s41467-019-12630-7
+-->
