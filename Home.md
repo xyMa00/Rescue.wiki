@@ -1,6 +1,6 @@
-# Ressac: Resnet based single-cell ATAC-seq clustering
+# Rescue: Resnet model employing scRNA-seq for characterizing cell composition by using expression of whole genome
 <!--- [[png/RES_ATACseq_model.png]]-->
-[[png/Ressac_model.png]]
+[[png/Rescue_model.png]]
 
 ## Installation  
 
