@@ -9,8 +9,8 @@ Running Ressac on CUDA is recommended if available.
 	
 #### install from GitHub
 
-	git clone git@github.com:xyMa00/bio_z7.git
-	cd Res_ATACseq_all
+	git@github.com:xyMa00/Rescue.git
+	cd Rescue
 	python setup.py install
     
 Installation only requires a few minutes.  
@@ -93,10 +93,10 @@ Download all the **provided datasets** [[Download]](https://cloud.tsinghua.edu.c
 -->
 ## Tutorial
 
-
-**[Tutorial Forebrain](https://github.com/xyMa00/bio_z7/tree/main/Ressac/wiki/Forebrain)**   Run SCALE on dense matrix **Forebrain** dataset (k=8, 2088 cells)
+https://github.com/xyMa00/Rescue.git
+**[Tutorial Forebrain](https://github.com/xyMa00/Rescue/wiki/Forebrain)**   Run SCALE on dense matrix **Forebrain** dataset (k=8, 2088 cells)
 	
-**[Tutorial Mouse Atlas](https://github.com/xyMa00/bio_z7/tree/main/Ressac/wiki/Mouse-Atlas)**   Run SCALE on sparse matrix **Mouse Atlas** dataset (k=30, ~80,000 cells)
+**[Tutorial Mouse Atlas](https://github.com/xyMa00/Rescue/wiki/Mouse-Atlas)**   Run SCALE on sparse matrix **Mouse Atlas** dataset (k=30, ~80,000 cells)
 
 
 ## Reference
