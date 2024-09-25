@@ -4,18 +4,18 @@
 
 #### install from GitHub
 
-	git clone git://github.com/jsxlei/SCALE.git
-	cd SCALE
+	git clone git@github.com:xyMa00/Rescue.git
+	cd Rescue
 	python setup.py install
 <!---
 Get started with downloaded scATAC-seq data **Forebrain** [[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/Forebrain.tar)
 -->
 Get started with downloaded scATAC-seq data **Forebrain**
-## Run SCALE (command line)  
-    SCALE.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --impute
+## Run Rescue (command line)  
+    Rescue.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --impute
 or
 
-    SCALE.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --binary
+    Rescue.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --binary
 
 input_dir is **Forebrain**  
 all results are saved in default output dir **output/**
