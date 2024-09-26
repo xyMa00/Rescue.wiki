@@ -1,4 +1,4 @@
-## Tutorial on Forebrain dataset
+## Tutorial on LUSC dataset
 
 ## Installation
 
