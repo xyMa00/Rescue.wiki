@@ -37,7 +37,8 @@ Here we use R program to preprocess scRNA-seq data.
     lusc <- CreateSeuratObject(data,project = 'LUSC_IA3_BC3_10')
     lusc <- NormalizeData(lusc)
     lusc <- FindVariableFeatures(lusc, selection.method = "vst", nfeatures =2500)
-select variable features:
+    
+*select variable features:*
 [[png/variable_features.png]]
 
 ### Plot heatmap:
@@ -49,7 +50,8 @@ select variable features:
     png(filename="Heatmap.png", width=1200, height=1000)
     DoHeatmap(subset(data, downsample = 500), slot="data", features = top8$gene) + NoLegend() + scale_fill_viridis()
     dev.off()
-heatmap:
+    
+*heatmap:*
 [[png/LUSC_IA3_BC3_10.png]]
 
 ### Scaling the data, perform linear dimensional reduction
@@ -75,7 +77,8 @@ heatmap:
         plot.title = element_text(size = 18, face = "bold")
       )
     dev.off()
-cluster:
+    
+*cluster:*
 [[png/LUSC_IA3_BC3_10_umap.png]]
 
 ### Cell type annotation
