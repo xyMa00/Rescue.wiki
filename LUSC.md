@@ -37,11 +37,10 @@ Here we use R program to preprocess scRNA-seq data.
     lusc <- CreateSeuratObject(data,project = 'LUSC_IA3_BC3_10')
     lusc <- NormalizeData(lusc)
     lusc <- FindVariableFeatures(lusc, selection.method = "vst", nfeatures =2500)
-<!---       
+     
 *select variable features:*
-[[png/variable_features.png]]
--->
-<img src="png/variable_features.png" alt="select variable features:" width="300"/>
+
+<img src="png/variable_features.png" width="350"/>
 
 ### Plot heatmap:
 
@@ -54,7 +53,8 @@ Here we use R program to preprocess scRNA-seq data.
     dev.off()
     
 *heatmap:*
-[[png/LUSC_IA3_BC3_10.png]]
+
+<img src="png/LUSC_IA3_BC3_10.png" width="350"/>
 
 ### Scaling the data, perform linear dimensional reduction
 
@@ -81,7 +81,8 @@ Here we use R program to preprocess scRNA-seq data.
     dev.off()
     
 *cluster:*
-[[png/LUSC_IA3_BC3_10_umap.png]]
+
+<img src="png/LUSC_IA3_BC3_10_umap.png" width="350"/>
 
 ### Cell type annotation
 
@@ -128,10 +129,10 @@ You will get a *.pt file.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC
 ### Evaluate the results 
 RMSE:
 
-[[png/rmse_violinplots.png]]
+<img src="png/rmse_violinplots.png" width="350"/>
 
 CCC:
 
-[[png/scatter_plot_ccc.png]]
+<img src="png/scatter_plot_ccc.png" width="350"/>
 
 
