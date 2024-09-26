@@ -40,7 +40,7 @@ Here we use R program to preprocess scRNA-seq data.
      
 *select variable features:*
 
-<img src="png/variable_features.png" width="350"/>
+<img src="png/variable_features.png" width="400"/>
 
 ### Plot heatmap:
 
@@ -129,7 +129,7 @@ You will get a *.pt file.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC
 ### Evaluate the results 
 RMSE:
 
-<img src="png/rmse_violinplots.png" width="350"/>
+<img src="png/rmse_violinplots.png" width="400"/>
 
 CCC:
 
