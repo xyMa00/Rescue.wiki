@@ -37,9 +37,11 @@ Here we use R program to preprocess scRNA-seq data.
     lusc <- CreateSeuratObject(data,project = 'LUSC_IA3_BC3_10')
     lusc <- NormalizeData(lusc)
     lusc <- FindVariableFeatures(lusc, selection.method = "vst", nfeatures =2500)
-    
+<!---       
 *select variable features:*
 [[png/variable_features.png]]
+-->
+<img src="png/variable_features.png" alt="select variable features:" width="300"/>
 
 ### Plot heatmap:
 
