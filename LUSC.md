@@ -7,105 +7,126 @@
 	git clone git@github.com:xyMa00/Rescue.git
 	cd Rescue
 	python setup.py install
-<!---
-Get started with downloaded scATAC-seq data **LUSC** [[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
--->
-Get started with downloaded scATAC-seq data **LUSC**
-## Run Rescue (command line)  
-    Rescue.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --impute
-or
+	
+#### scRNA-seq preprocessing
+Here we use R program to preprocess scRNA-seq data.
 
-    Rescue.py -d find_genes_adata_forebrain_11236.h5ad -k 8 --binary
+#### First load the required R package 
 
-input_dir is **LUSC**  
-all results are saved in default output dir **output/**
+    library(dplyr)
+    library(Seurat)
+    library(Signac)
+    library(Matrix)
+    library(ggplot2)
+    library(viridis)
+    
+#### Remove duplicate genes and genes that express all zeros
 
-## Results (python environment)
-Load required packages
-```
-import pandas as pd
-import numpy as np
-from sklearn.metrics import confusion_matrix
-from matplotlib import pyplot as plt
-import seaborn as sns
+    duplicated_rows <- duplicated(data[, 1])
+    if (any(duplicated_rows)) {
+      print("Found duplicated row names.")
+      data <- data[!duplicated_rows, ]
+      rownames(data) <- data[, 1]
+      data <- data[, -1]
+    }
+    non_zero_rows <- rowSums(data[, -1] != 0) > 0
+    data <- data[non_zero_rows, ]
 
-from scale.plot import plot_embedding, plot_heatmap
-```
+#### Normalizing the data and select highly variable features
 
-### clustering results 
-all results are saved in default output dir **output/**
-
+    lusc <- CreateSeuratObject(data,project = 'LUSC_IA3_BC3_10')
+    lusc <- NormalizeData(lusc)
+    lusc <- FindVariableFeatures(lusc, selection.method = "vst", nfeatures =2500)
 select variable features:
-
 [[png/variable_features.png]]
 
-hotmap:
+#### plot heatmap:
 
+    data.celltypemarkers <- FindAllMarkers(data, only.pos = TRUE, min.pct = 0.4, logfc.threshold = 0.585)
+    data.celltypemarkers %>%
+        group_by(cluster) %>%
+        top_n(n = 8, wt = avg_log2FC) -> top8
+    png(filename="Heatmap.png", width=1200, height=1000)
+    DoHeatmap(subset(data, downsample = 500), slot="data", features = top8$gene) + NoLegend() + scale_fill_viridis()
+    dev.off()
+heatmap:
 [[png/LUSC_IA3_BC3_10.png]]
 
-cluster:
+#### Scaling the data, perform linear dimensional reduction
 
+    all.genes <- rownames(lusc)
+    lusc <- ScaleData(lusc, features = all.genes)
+    lusc <- RunPCA(lusc, features = VariableFeatures(object = lusc))
+
+#### Cluster the cells
+
+    lusc_fn <- FindNeighbors(lusc, dims = 1:10)
+    lusc <- FindClusters(lusc_fn, resolution = 0.1)
+    lusc <- RunUMAP(lusc, dims = 1:10)
+    
+    png("umap.png", width = 800, height = 800)
+    DimPlot(object = lusc, reduction = "umap", pt.size = 4, label = TRUE, label.size = 10) +
+      NoLegend() +
+      theme(
+        axis.title = element_text(size = 30, face = "bold"),
+        axis.text = element_text(size = 30, face = "bold"),
+        legend.title = element_text(size = 16),
+        legend.text = element_text(size = 16),
+        plot.title = element_text(size = 18, face = "bold")
+      )
+    dev.off()
+cluster:
 [[png/LUSC_IA3_BC3_10_umap.png]]
 
+#### Cell type annotation
+
+    seurat_clusters <- lusc@meta.data$seurat_clusters
+    Celltype <- paste0("C", seurat_clusters)
+    lusc@meta.data$Celltype <- Celltype
+
+#### Save cell type files and scRNA-seq expression matrices
+
+    meta_data <- lusc@meta.data
+    write.table(meta_data, file = "LUSC_IA3_BC3_10_2500_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
+    
+    counts_matrix <- GetAssayData(lusc, slot = "counts")
+    counts_matrix_t <- t(counts_matrix)
+    write.table(counts_matrix_t, file = "LUSC_IA3_BC3_10_2500_counts.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
+    
+Get downloaded scATAC-seq data.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
+ *LUSC_IA3_BC3_10_2500_counts.txt and LUSC_IA3_BC3_10_2500_celltypes.txt*
+ 
+#### Simulation of bulk RNA-seq samples from scRNA-seq data
+You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.
+
+#### Then run 
+
+    simulate.py
+You will generate a *.h5ad file.
+It contains the expression value of each gene per sample and the percentage of each cell type per sample in its.obs.\
+Get downloaded simulated Bulk RNA-seq data.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
+*LUSC_IA3_BC3_10_2500_5000_4000.h5ad*
+
+*You can also generate data for testing in the same way.*[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
+### Run Rescue to train 
+    Rescue.py -d LUSC_IA3_BC3_10_2500_5000_4000.h5ad -t LUSC_IA3_BC3_10_2500_2000.h5ad -k 10
+
+all results are saved in default output dir *output/*\
+You will get a *.pt file.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
+*model_LUSC_IA3_BC3_10_2500_5000_4000.pt*
+
+#### Finally, you can use a trained model to make predictions.
+### Run 
+
+    Rescue.py -d LUSC_IA3_BC3_10_2500_5000_4000.h5ad -t LUSC_IA3_BC3_10_2500_2000.h5ad -k 10 '--pretrain True
+
+### Evaluate the results 
 RMSE:
 
 [[png/rmse_violinplots.png]]
 
-### feature
-<!---
-latent feature are saved in feature.txt, we can plot this feature:
-```
-feature = pd.read_csv('output/feature.txt', sep='\t', index_col=0, header=None)
-plot_heatmap(feature.T, y, 
-             figsize=(8, 3), cmap='RdBu_r', vmax=8, vmin=-8, center=0,
-             ylabel='Feature dimension', yticklabels=np.arange(10)+1, 
-             cax_title='Feature value', legend_font=6, ncol=1,
-             bbox_to_anchor=(1.1, 1.1), position=(0.92, 0.15, .08, .04))
-```
+CCC:
 
-[[png/feature_heatmap.png]]
--->
-
-### imputation
-<!---
-imputed data are saved in **imputed_data.txt**
-```
-imputed = pd.read_csv('output/imputed_data.txt', sep='\t', index_col=0)
-```
-or **binary_imputed** folder  
-```
-from scale.dataset import *
-count, peak, barcode = read_mtx('output/binary_imputed')
-imputed = pd.DataFrame(count.toarray().T, index=peak, columns=barcode)
-```
-
-imputed results improved identification of motifs by **[chromVAR](https://github.com/GreenleafLab/chromVAR)**.  
-left figure is the deviations score of significant motifs(adj_p_value of variability < 0.05).  
-right figure is the t-SNE plot using the motifs heatmap.
-
-<p float="left">
-  <img src="https://github.com/jsxlei/SCALE/wiki/png/motif_heatmap.png" height="400" />
-  <img src="https://github.com/jsxlei/SCALE/wiki/png/motif_tsne.png" height="300" /> 
-</p>
--->
-
-### cluster-specific peaks
-<!---
-We provide an entropy-based method tto calculate cluster specificity for each peak across cluters.
-```
-from scale.specifity import cluster_specific, mat_specificity_score
-
-score_mat = mat_specificity_score(imputed, y)
-peak_index, peak_labels = cluster_specific(score_mat, np.unique(y), top=200)
-
-plot_heatmap(imputed.iloc[peak_index], y=y, row_labels=peak_labels, ncol=3, cmap='Reds', 
-             vmax=1, row_cluster=False, legend_font=6, cax_title='Peak Value',
-             figsize=(8, 10), bbox_to_anchor=(0.4, 1.2), position=(0.8, 0.76, 0.1, 0.015))
-```
-
-<p float="left">
-  <img src="https://github.com/jsxlei/SCALE/wiki/png/binary.png" width="200" /> 
-</p>
--->
+[[png/scatter_plot_ccc.png]]
 
 
