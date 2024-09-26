@@ -2,16 +2,16 @@
 
 ## Installation
 
-#### install from GitHub
+### Tnstall from GitHub
 
 	git clone git@github.com:xyMa00/Rescue.git
 	cd Rescue
 	python setup.py install
 	
-#### scRNA-seq preprocessing
+## scRNA-seq preprocessing
 Here we use R program to preprocess scRNA-seq data.
 
-#### First load the required R package 
+### First load the required R package 
 
     library(dplyr)
     library(Seurat)
@@ -20,7 +20,7 @@ Here we use R program to preprocess scRNA-seq data.
     library(ggplot2)
     library(viridis)
     
-#### Remove duplicate genes and genes that express all zeros
+### Remove duplicate genes and genes that express all zeros
 
     duplicated_rows <- duplicated(data[, 1])
     if (any(duplicated_rows)) {
@@ -32,7 +32,7 @@ Here we use R program to preprocess scRNA-seq data.
     non_zero_rows <- rowSums(data[, -1] != 0) > 0
     data <- data[non_zero_rows, ]
 
-#### Normalizing the data and select highly variable features
+### Normalizing the data and select highly variable features
 
     lusc <- CreateSeuratObject(data,project = 'LUSC_IA3_BC3_10')
     lusc <- NormalizeData(lusc)
@@ -40,7 +40,7 @@ Here we use R program to preprocess scRNA-seq data.
 select variable features:
 [[png/variable_features.png]]
 
-#### plot heatmap:
+### Plot heatmap:
 
     data.celltypemarkers <- FindAllMarkers(data, only.pos = TRUE, min.pct = 0.4, logfc.threshold = 0.585)
     data.celltypemarkers %>%
@@ -52,13 +52,13 @@ select variable features:
 heatmap:
 [[png/LUSC_IA3_BC3_10.png]]
 
-#### Scaling the data, perform linear dimensional reduction
+### Scaling the data, perform linear dimensional reduction
 
     all.genes <- rownames(lusc)
     lusc <- ScaleData(lusc, features = all.genes)
     lusc <- RunPCA(lusc, features = VariableFeatures(object = lusc))
 
-#### Cluster the cells
+### Cluster the cells
 
     lusc_fn <- FindNeighbors(lusc, dims = 1:10)
     lusc <- FindClusters(lusc_fn, resolution = 0.1)
@@ -78,13 +78,13 @@ heatmap:
 cluster:
 [[png/LUSC_IA3_BC3_10_umap.png]]
 
-#### Cell type annotation
+### Cell type annotation
 
     seurat_clusters <- lusc@meta.data$seurat_clusters
     Celltype <- paste0("C", seurat_clusters)
     lusc@meta.data$Celltype <- Celltype
 
-#### Save cell type files and scRNA-seq expression matrices
+### Save cell type files and scRNA-seq expression matrices
 
     meta_data <- lusc@meta.data
     write.table(meta_data, file = "LUSC_IA3_BC3_10_2500_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
@@ -96,10 +96,10 @@ cluster:
 Get downloaded scATAC-seq data.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
  *LUSC_IA3_BC3_10_2500_counts.txt and LUSC_IA3_BC3_10_2500_celltypes.txt*
  
-#### Simulation of bulk RNA-seq samples from scRNA-seq data
+## Simulation of bulk RNA-seq samples from scRNA-seq data
 You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.
 
-#### Then run 
+### Then run 
 
     simulate.py
 You will generate a *.h5ad file.
@@ -115,7 +115,7 @@ all results are saved in default output dir *output/*\
 You will get a *.pt file.[[Download]](http://zhanglab.net/SCALE_SOURCE_DATA/LUSC.tar)
 *model_LUSC_IA3_BC3_10_2500_5000_4000.pt*
 
-#### Finally, you can use a trained model to make predictions.
+## Finally, you can use a trained model to make predictions.
 ### Run 
 
     Rescue.py -d LUSC_IA3_BC3_10_2500_5000_4000.h5ad -t LUSC_IA3_BC3_10_2500_2000.h5ad -k 10 '--pretrain True
