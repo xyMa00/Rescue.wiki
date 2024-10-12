@@ -100,7 +100,7 @@ Here we use R program to preprocess scRNA-seq data.
     meta_data <- pbmc@meta.data
     write.table(meta_data, file = "pbmc3k_9_10000_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
     
-    counts_matrix <- GetAssayData(lusc, slot = "counts")
+    counts_matrix <- GetAssayData(pbmc, slot = "counts")
     counts_matrix_t <- t(counts_matrix)
     write.table(counts_matrix_t, file = "pbmc3k_9_10000_counts.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
     
