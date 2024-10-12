@@ -93,7 +93,7 @@ Here we use R program to preprocess scRNA-seq data.
     
 *cluster with annotation:*
 
-<img src="png/pbmc3k_umap.png" width="350"/>
+<img src="png/pbmc3k_umap.jpg" width="350"/>
 
 ### Save cell type files and scRNA-seq expression matrices
 
