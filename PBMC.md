@@ -23,6 +23,11 @@ Here we use R program to preprocess scRNA-seq data.
 
     pbmc.data <- Read10X(data.dir = "/filtered_gene_bc_matrices/hg19/")
     pbmc <- CreateSeuratObject(counts = pbmc.data, project = "pbmc3k", min.cells = 3, min.features = 200)
+    
+###  Filter cells
+
+    pbmc[["percent.mt"]] <- PercentageFeatureSet(pbmc, pattern = "^MT-")
+    pbmc <- subset(pbmc, subset = nFeature_RNA > 200 & nFeature_RNA < 2500 & percent.mt < 5)
 
 ### Normalizing the data and select highly variable features
 
@@ -80,7 +85,7 @@ Here we use R program to preprocess scRNA-seq data.
     cluster2.markers <- FindMarkers(pbmc, ident.1 = 2)
     # find all markers distinguishing cluster 5 from clusters 0 and 3
     cluster5.markers <- FindMarkers(pbmc, ident.1 = 5, ident.2 = c(0, 3))
-    seurat_clusters <- lusc@meta.data$seurat_clusters
+    seurat_clusters <- pbmc@meta.data$seurat_clusters
     pbmc.markers <- FindAllMarkers(pbmc, only.pos = TRUE)
     pbmc.markers %>%
     group_by(cluster) %>%
@@ -97,7 +102,7 @@ Here we use R program to preprocess scRNA-seq data.
 
 ### Save cell type files and scRNA-seq expression matrices
 
-    celltypes <- pbmcactive.ident
+    celltypes <- pbmc@active.ident
     write.table(celltypes, file = "pbmc3k_9_10000_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
     
     variable_features <- VariableFeatures(pbmc)
