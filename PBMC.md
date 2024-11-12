@@ -2,7 +2,7 @@
 
 ## Installation
 
-### Tnstall from GitHub
+### Install from GitHub
 
 	git clone git@github.com:xyMa00/Rescue.git
 	cd Rescue
@@ -13,6 +13,7 @@ Here we use R program to preprocess scRNA-seq data.
 
 ### First load the required R package 
 
+
     library(dplyr)
     library(Seurat)
     library(patchwork)
@@ -20,6 +21,7 @@ Here we use R program to preprocess scRNA-seq data.
     library(viridis)
     
 ### Load the PBMC dataset and initialize the Seurat object
+The raw data can be found here.[[Download]](https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz)
 
     pbmc.data <- Read10X(data.dir = "/filtered_gene_bc_matrices/hg19/")
     pbmc <- CreateSeuratObject(counts = pbmc.data, project = "pbmc3k", min.cells = 3, min.features = 200)
@@ -113,9 +115,6 @@ Here we use R program to preprocess scRNA-seq data.
     rownames(expression_matrix_t) <- 0:(nrow(expression_matrix_t) - 1)
     write.table(expression_matrix_t,"pbmc3k_9_10000_counts.txt", sep = "\t", quote = FALSE, col.names = TRUE, row.names = TRUE)
     
-    
-Get downloaded scATAC-seq data.[[Download]](https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz)
- *pbmc3k_9_10000_counts.txt and pbmc3k_9_10000_celltypes.txt*
  
 ## Simulation of bulk RNA-seq samples from scRNA-seq data
 You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.
