@@ -40,7 +40,7 @@ RMSE:
 
 CCC:
 
-<img src="png/ccc_boxplot_all_6_intestine.png" width="350"/>
+<img src="png/ccc_boxplot_all_6_intestine.png" width="400"/>
 
 heatmap:
 
