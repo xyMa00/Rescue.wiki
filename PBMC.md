@@ -43,14 +43,14 @@ You will get a *.pt file.[[Download]](https://github.com/xyMa00/Rescue/seurat_pb
 ### Evaluate the results 
 RMSE:
 
-<img src="png/pbmc_rmse_boxplots.png" width="400"/>
+<img src="png/pbmc_rmse_boxplots.png" width="450"/>
 
 Scatter plot:
 
-<img src="png/scatter_plots_pbmc.png" width="400"/>
+<img src="png/scatter_plots_pbmc.png" width="450"/>
 
 CCC:
 
-<img src="png/pbmc_scatter_plot_all.png" width="300"/>
+<img src="png/pbmc_scatter_plot_all.png" width="280"/>
 
 

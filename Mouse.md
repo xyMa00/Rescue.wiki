@@ -44,6 +44,6 @@ RMSE:
 
 CCC:
 
-<img src="png/mouse_scatter_plot_all_mouse.png" width="350"/>
+<img src="png/mouse_scatter_plot_all_mouse.png" width="280"/>
 
 
