@@ -54,6 +54,10 @@ CCC:
 
 <img src="png/ccc_boxplot_all_6_intestine.png" width="400"/>
 
+Scatter plot:
+
+<img src="png/scatter_plot_all_6_intestine.png" width="500"/>
+
 heatmap:
 
 <img src="png/combined_heatmaps_6_intestine.png" width="500"/>
