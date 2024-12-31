@@ -18,9 +18,9 @@ and scRNA-seq expression matrices.
 
 ## Simulation of bulk RNA-seq samples from scRNA-seq data
 You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
-[[Download]](https://github.com/xyMa00/Mouse/seurat_pbmc/4000/data/Mouse_celltypes.txt)
+[[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
 *Mouse_celltypes.txt*\
-[[Download]](https://github.com/xyMa00/Mouse/seurat_pbmc/4000/data/Mouse_counts.txt)
+[[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
 *Mouse_counts.txt*
 
 
@@ -29,15 +29,15 @@ You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
      python create_dataset.py --out_path mouse/4000 --data_path mouse/4000/data
 You will generate a *.h5ad file.
 It contains the expression value of each gene per sample and the percentage of each cell type per sample in its.obs.\
-Get downloaded simulated Bulk RNA-seq data.[[Download]](https://github.com/xyMa00/Rescue/mouse/4000/train/adata_mouse_train_16129_5000_4000.h5ad)
+Get downloaded simulated Bulk RNA-seq data.[[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
 *adata_mouse_train_16129_5000_4000.h5ad*
 
-*You can also generate data for testing in the same way.*[[Download]](https://github.com/xyMa00/Rescue/mouse/4000/test/adata_mouse_test_16129_5000_1000_16129.h5ad)
+*You can also generate data for testing in the same way.*[[Download]](https://drive.google.com/drive/folders/1MbGftybTDcuN2DCDsuI9CabTB1wYfD8M?usp=drive_link)
 ### Run Rescue to train 
     python Rescue.py --dataPath mouse/4000/train/adata_mouse_train_16129_5000_4000.h5ad --testPath mouse/4000/test/adata_mouse_test_16129_5000_1000_16129.h5ad
 
 all results are saved in default output dir *output/*\
-You will get a *.pt file.[[Download]](https://github.com/xyMa00/Rescue/mouse/4000/save_model/model_adata_mouse_train_16129_5000_4000.pt)
+You will get a *.pt file.[[Download]](https://drive.google.com/drive/folders/1ekh8spySqMzLg_SGH1jT6m6Nm7S1jqz8?usp=drive_link)
 *model_adata_mouse_train_16129_5000_4000.pt*
 
 ## Finally, you can use a trained model to make predictions.
