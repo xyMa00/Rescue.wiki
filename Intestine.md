@@ -29,7 +29,8 @@ You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
      python create_dataset.py --out_path Intestine/train/others --data_path Intestine/train/others/data
 You will generate a *.h5ad file.
 It contains the expression value of each gene per sample and the percentage of each cell type per sample in its.obs.\
-Get downloaded simulated Bulk RNA-seq data.[[Download]](https://drive.google.com/drive/folders/11ifkN_00_iNgQa4K3mMuyqiGQ3YprgLu?usp=drive_link)
+Get downloaded simulated Bulk RNA-seq data.\
+[[Download]](https://drive.google.com/drive/folders/11ifkN_00_iNgQa4K3mMuyqiGQ3YprgLu?usp=drive_link)
 *others_2500_8_4000.h5ad*
 
 *You can also generate data for testing in the same way.*[[Download]](https://drive.google.com/drive/folders/1amfwC8xajDPfQTUpnBcYBIYZB9QV7vtD?usp=drive_link)
@@ -37,7 +38,8 @@ Get downloaded simulated Bulk RNA-seq data.[[Download]](https://drive.google.com
     python Rescue.py --dataPath Intestine/train/others/others_2500_8_4000.h5ad --testPath Intestine/test/exp7-human-200/exp7-human-200_2500_8_1000.h5ad
 
 all results are saved in default output dir *output/*\
-You will get a *.pt file.[[Download]](https://drive.google.com/drive/folders/1iS1cxZkHPdT869l25tWd0uOq3RqCDC7G?usp=drive_link)
+You will get a *.pt file.\
+[[Download]](https://drive.google.com/drive/folders/1iS1cxZkHPdT869l25tWd0uOq3RqCDC7G?usp=drive_link)
 *Intestine_others_2500_8_4000.pt*
 
 ### Finally, you can use a trained model to make predictions.
