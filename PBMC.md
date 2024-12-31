@@ -13,7 +13,7 @@ You can use Python, R, or other programming languages for data preprocessing to 
 Here, we take R as an example.**[Tutorial PBMC(3k)_R](https://github.com/xyMa00/Rescue/wiki/PBMC_R)**
 
 ## Simulation of bulk RNA-seq samples from scRNA-seq data
-You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.
+You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
 [[Download]](https://github.com/xyMa00/Rescue/seurat_pbmc/4000/10000/data/pbmc3k_9_10000_celltypes.txt)
 *pbmc3k_9_10000_celltypes.txt*\
 [[Download]](https://github.com/xyMa00/Rescue/seurat_pbmc/4000/10000/data/pbmc3k_9_10000_counts.txt)

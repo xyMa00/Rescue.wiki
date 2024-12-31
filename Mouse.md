@@ -11,10 +11,18 @@
 #### Load the raw data of the intestinal dataset
 The raw data can be found here.[[Download]](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE107585)
  
-## Simulation of bulk RNA-seq samples from scRNA-seq data
+ ### scRNA-seq preprocessing
 You can use Python, R, or other programming languages for data preprocessing to get cell type files and scRNA-seq expression matrices.\
 Here, you can process the data just like **[Tutorial PBMC_R](https://github.com/xyMa00/Rescue/wiki/PBMC_R)** to get cell type files 
 and scRNA-seq expression matrices.
+
+## Simulation of bulk RNA-seq samples from scRNA-seq data
+You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
+[[Download]](https://github.com/xyMa00/Mouse/seurat_pbmc/4000/data/Mouse_celltypes.txt)
+*Mouse_celltypes.txt*\
+[[Download]](https://github.com/xyMa00/Mouse/seurat_pbmc/4000/data/Mouse_counts.txt)
+*Mouse_counts.txt*
+
 
 ### Then run 
 
