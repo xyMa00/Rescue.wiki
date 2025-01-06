@@ -5,7 +5,6 @@ Here we use R program to preprocess scRNA-seq data.
 
 #### First load the required R package 
 
-
     library(dplyr)
     library(Seurat)
     library(patchwork)
@@ -101,7 +100,6 @@ The raw data can be found here.[[Download]](https://cf.10xgenomics.com/samples/c
     write.table(celltypes_df, file = "pbmc3k_9_10000_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
     
     variable_features <- VariableFeatures(pbmc)
-    # 获取表达矩阵
     expression_matrix <- GetAssayData(pbmc, slot = "counts")[variable_features, ]
     expression_matrix_t <- t(expression_matrix)
     rownames(expression_matrix_t) <- 0:(nrow(expression_matrix_t) - 1)
