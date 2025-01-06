@@ -50,9 +50,70 @@ You will get a *.pt file.\
 ### Evaluate the results 
 RMSE:
 
+    file = 'mouse/4000/pred'
+    file1_path = file + '/truth_data.txt'
+    file2_path = file + '/prediction_res_4000.txt'
+    
+    df1 = pd.read_csv(file1_path, sep='\t')
+    df2 = pd.read_csv(file2_path, sep='\t')
+    columns_to_use = df1.columns[1:14]
+    data1 = df1[columns_to_use]
+    data2 = df2[columns_to_use]
+    rmse_combined = pd.DataFrame()
+    for col in columns_to_use:
+        x = data1[col].values
+        y = data2[col].values
+        rmses = np.sqrt((x - y) ** 2)
+
+        temp_df = pd.DataFrame({
+            'RMSE': rmses,
+            'Category': col
+        })
+        rmse_combined = pd.concat([rmse_combined, temp_df], axis=0)
+    plt.figure(figsize=(13, 5))
+    sns.violinplot(x='Category', y='RMSE', data=rmse_combined, palette='Set3')
+    plt.xlabel('Category', fontsize=20)
+    plt.ylabel('RMSE', fontsize=20)
+    plt.title('RMSE for Each Category', fontsize=25)
+    plt.xticks(rotation=30, fontsize=20)
+    plt.yticks(fontsize=20)
+    plt.tight_layout()
+
+    plt.savefig(file+'/plot_results/rmse_violinplots.png')
+    plt.show()
+
+
 <img src="png/rmse_violinplots_mouse.png" width="450"/>
 
 CCC:
+
+    file = 'mouse/4000/pred'
+    file1_path = file + '/truth_data.txt'
+    file2_path = file + '/prediction_res_4000.txt'
+    
+    df1 = pd.read_csv(file1_path, sep='\t')
+    df2 = pd.read_csv(file2_path, sep='\t')
+    columns_to_use = df1.columns[1:14]
+    data1 = df1[columns_to_use]
+    data2 = df2[columns_to_use]
+    
+    long_vector1 = data1.to_numpy().flatten()
+    long_vector2 = data2.to_numpy().flatten()
+
+    overall_ccc = lins_ccc(long_vector1, long_vector2)
+    rmse_value_all = np.sqrt(mean_squared_error(long_vector1, long_vector2))
+    print(f"Overall rmse: {rmse_value_all}")
+    
+    plt.figure(figsize=(5, 5))
+    plt.scatter(long_vector1, long_vector2, alpha=0.5, s=100, color='Tomato')
+    plt.title(f"{filename}\nScatter Plot with Lin's CCC: {overall_ccc:.2f}")
+    plt.xlabel('Truth')
+    plt.ylabel('Prediction')
+    plt.grid(False)
+
+    plt.savefig(file+'/plot_results/scatter_plot_all.png')
+    plt.show()
+
 
 <img src="png/mouse_scatter_plot_all_mouse.png" width="280"/>
 

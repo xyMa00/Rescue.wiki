@@ -75,7 +75,7 @@ RMSE:
     plt.tight_layout()
 
     plt.savefig(file+'/plot_results/rmse_boxplots.png')
-    #plt.show()
+    plt.show()
 
 
 <img src="png/pbmc_rmse_boxplots.png" width="450"/>
@@ -106,7 +106,7 @@ Scatter plot:
     plt.tight_layout()
 
     plt.savefig(file+'/plot_results/scatter_plots.png', dpi=600)
-    #plt.show()
+    plt.show()
 
 
 <img src="png/scatter_plots_pbmc.png" width="450"/>
@@ -137,7 +137,7 @@ CCC:
     plt.ylabel('Prediction')
     plt.grid(False)
 
-    # plt.savefig(file+'/plot_results/scatter_plot_all.png')
+    plt.savefig(file+'/plot_results/scatter_plot_all.png')
     plt.show()
 
 <img src="png/pbmc_scatter_plot_all.png" width="280"/>
