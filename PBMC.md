@@ -54,7 +54,6 @@ RMSE:
     columns_to_use = df1.columns[1:10]
     data1 = df1[columns_to_use]
     data2 = df2[columns_to_use]
-    
     rmse_combined = pd.DataFrame()
     for col in columns_to_use:
         x = data1[col].values
@@ -91,7 +90,6 @@ Scatter plot:
     columns_to_use = df1.columns[1:10]
     data1 = df1[columns_to_use]
     data2 = df2[columns_to_use]
-    
     colors = ['orange', 'cyan', 'red', 'purple', 'HotPink', 'MediumOrchid', 'blue', 'green', 'Tomato']
     sim_val=[]
     for i, col in enumerate(columns_to_use):
@@ -122,14 +120,11 @@ CCC:
     columns_to_use = df1.columns[1:10]
     data1 = df1[columns_to_use]
     data2 = df2[columns_to_use]
-    
     long_vector1 = data1.to_numpy().flatten()
     long_vector2 = data2.to_numpy().flatten()
-
     overall_ccc = lins_ccc(long_vector1, long_vector2)
     rmse_value_all = np.sqrt(mean_squared_error(long_vector1, long_vector2))
     print(f"Overall rmse: {rmse_value_all}")
-    
     plt.figure(figsize=(5, 5))
     plt.scatter(long_vector1, long_vector2, alpha=0.5, s=100, color='HotPink')
     plt.title(f"{filename}\nScatter Plot with Lin's CCC: {overall_ccc:.2f}")

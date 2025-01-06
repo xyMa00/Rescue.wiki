@@ -54,15 +54,13 @@ RMSE:
     file0_path = file + '/truth_data.txt'
     file1_path = file + '/out_predict_scaden.txt'
     file2_path = file + '/prediction_CSx.txt'
-    # file3_path = file + '/prediction_cmp.txt'
-    file4_path = file + '/prediction_music.txt'
-    file5_path = file + '/prediction_nnls.txt'
-    file6_path = file + '/prediction_res_4000.txt'
-    # file7_path = file + '/prediction_DWLS.txt'
-    file8_path = file + '/prediction_BayesPrism.txt'
+    file3_path = file + '/prediction_music.txt'
+    file4_path = file + '/prediction_nnls.txt'
+    file5_path = file + '/prediction_res_4000.txt'
+    file6_path = file + '/prediction_BayesPrism.txt'
     lie = 9
    
-    file_paths = [file6_path, file1_path, file2_path, file4_path, file5_path, file8_path]
+    file_paths = [file5_path, file1_path, file2_path, file3_path, file4_path, file6_path]
     all_rmse_values = []
     data1 = get_data(file0_path, lie)
     for file_path in file_paths:
@@ -112,7 +110,6 @@ CCC:
         all_ccc_values.append(ccc_values)
     plt.figure(figsize=(8, 4))
     colors = ['#E64B35', '#4DBBD5', '#3C5488', '#F39B7F', '#E6A5D7', '#F5D86A']
-
     boxplot = plt.boxplot(all_ccc_values, patch_artist=True, flierprops=dict(marker='o', markersize=8))
     for patch, color in zip(boxplot['boxes'], colors):
         patch.set_facecolor(color)
@@ -148,7 +145,6 @@ Scatter plot:
     # plt.scatter(long_vector1, long_vector2, alpha=0.5, s=200, color='#3C5488')
     # plt.scatter(long_vector1, long_vector2, alpha=0.5, s=200, color='#F39B7F')
     # plt.scatter(long_vector1, long_vector2, alpha=0.5, s=200, color='#E6A5D7')
-
     plt.plot([0, 1], [0, 1], color=(126/255, 126/255, 126/255), linestyle='--', linewidth=3)
     plt.title(f"{filename}", fontsize=20)
     plt.xlabel('Truth', fontsize=20)
@@ -157,6 +153,7 @@ Scatter plot:
     plt.yticks(fontsize=19)
     plt.tight_layout()
     plt.grid(False)
+    
     plt.savefig(file + '/plot_results/' + filename + '_scatter_plot_' + bulkname + '.png', dpi=600)
     plt.show()
 
@@ -177,12 +174,9 @@ heatmap:
     file_name = ['Real', 'Rescue', 'Scaden', 'CSx', 'MuSiC', 'NNLS', 'BayesPrism']
     num_files = len(file_paths)
     ncols = 7
-
     nrows = (num_files + 1) // ncols
-
     fig, axes = plt.subplots(nrows=nrows, ncols=ncols, figsize=(21, nrows * 9))
     plt.subplots_adjust(wspace=0.2, hspace=0.2)
-
     for i, file_path in enumerate(file_paths):
         data = pd.read_csv(file_path, sep='\t', index_col=0)
         row = i // ncols
