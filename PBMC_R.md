@@ -14,7 +14,7 @@ Here we use R program to preprocess scRNA-seq data.
 #### Load the PBMC(3k) dataset and initialize the Seurat object
 The raw data can be found here.[[Download]](https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz)
 
-    pbmc.data <- Read10X(data.dir = "/filtered_gene_bc_matrices/hg19/")
+    pbmc.data <- Read10X(data.dir = "filtered_gene_bc_matrices/hg19/")
     pbmc <- CreateSeuratObject(counts = pbmc.data, project = "pbmc3k", min.cells = 3, min.features = 200)
     
 ####  Filter cells
