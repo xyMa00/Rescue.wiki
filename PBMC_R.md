@@ -97,13 +97,13 @@ The raw data can be found here.[[Download]](https://cf.10xgenomics.com/samples/c
 
     celltypes <- pbmc@active.ident
     celltypes_df <- data.frame(Celltype = celltypes)
-    write.table(celltypes_df, file = "pbmc3k_9_10000_celltypes.txt", sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
+    write.table(celltypes_df, file = "pbmc3k_9_10000_celltypes.txt", sep = "\t", row.names = FALSE, col.names = TRUE, quote = FALSE)
     
     variable_features <- VariableFeatures(pbmc)
     expression_matrix <- GetAssayData(pbmc, slot = "counts")[variable_features, ]
     expression_matrix_t <- t(expression_matrix)
     rownames(expression_matrix_t) <- 0:(nrow(expression_matrix_t) - 1)
-    write.table(expression_matrix_t,"pbmc3k_9_10000_counts.txt", sep = "\t", quote = FALSE, col.names = TRUE, row.names = TRUE)
+    write.table(expression_matrix_t,"pbmc3k_9_10000_counts.txt", sep = "\t", quote = TRUE, col.names = TRUE, row.names = TRUE)
     
 
 
