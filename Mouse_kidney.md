@@ -111,6 +111,6 @@ CCC:
     plt.show()
 
 
-<img src="png/mouse_kidney_scatter_plot_all.png" width="280"/>
+<img src="png/scatter_plot_all_mouse_kidney.png" width="280"/>
 
 
