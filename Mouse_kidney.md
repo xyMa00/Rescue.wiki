@@ -1,4 +1,4 @@
-## Tutorial on Mouse dataset
+## Tutorial on Mouse_kidney dataset
 
 ## Installation
 
@@ -19,38 +19,38 @@ and scRNA-seq expression matrices.
 ## Simulation of bulk RNA-seq samples from scRNA-seq data
 You need two files about scRNA-seq data: *_celltypes.txt and _counts.txt.\
 [[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
-*Mouse_celltypes.txt*\
+*Mouse_kidney_celltypes.txt*\
 [[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
-*Mouse_counts.txt*
+*Mouse_kidney_counts.txt*
 
 
 ### Then run 
 
-     python create_dataset.py --out_path mouse/4000 --data_path mouse/4000/data
+     python create_dataset.py --out_path mouse_kidney/4000 --data_path mouse_kidney/4000/data
 You will generate a *.h5ad file.
 It contains the expression value of each gene per sample and the percentage of each cell type per sample in its.obs.\
 Get downloaded simulated Bulk RNA-seq data.\
 [[Download]](https://drive.google.com/drive/folders/1taEXivAiKSa6ddCj38HPLfTI0UDsh8ro?usp=drive_link)
-*adata_mouse_train_16129_5000_4000.h5ad*
+*adata_mouse_kidney_train_16129_5000_4000.h5ad*
 
 *You can also generate data for testing in the same way.*[[Download]](https://drive.google.com/drive/folders/1MbGftybTDcuN2DCDsuI9CabTB1wYfD8M?usp=drive_link)
 ### Run Rescue to train 
-    python Rescue.py --dataPath mouse/4000/train/adata_mouse_train_16129_5000_4000.h5ad --testPath mouse/4000/test/adata_mouse_test_16129_5000_1000_16129.h5ad
+    python Rescue.py --dataPath mouse_kidney/4000/train/adata_mouse_kidney_train_16129_5000_4000.h5ad --testPath mouse_kidney/4000/test/adata_mouse_kidney_test_16129_5000_1000_16129.h5ad
 
 all results are saved in default output dir *output/*\
 You will get a *.pt file.\
 [[Download]](https://drive.google.com/drive/folders/1ekh8spySqMzLg_SGH1jT6m6Nm7S1jqz8?usp=drive_link)
-*model_adata_mouse_train_16129_5000_4000.pt*
+*model_adata_mouse_kidney_train_16129_5000_4000.pt*
 
 ## Finally, you can use a trained model to make predictions.
 ### Run 
 
-    python Rescue.py --dataPath mouse/4000/train/adata_mouse_train_16129_5000_4000.h5ad --testPath mouse/4000/test/adata_mouse_test_16129_5000_1000_16129.h5ad --modelPath pre/model_adata_mouse_train_16129_5000_4000.pt --pretrain
+    python Rescue.py --dataPath mouse_kidney/4000/train/adata_mouse_kidney_train_16129_5000_4000.h5ad --testPath mouse_kidney/4000/test/adata_mouse_kidney_test_16129_5000_1000_16129.h5ad --modelPath pre/model_adata_mouse_kidney_train_16129_5000_4000.pt --pretrain
 
 ### Evaluate the results 
 RMSE:
 
-    file = 'mouse/4000/pred'
+    file = 'mouse_kidney/4000/pred'
     file1_path = file + '/truth_data.txt'
     file2_path = file + '/prediction_res_4000.txt'
     
@@ -82,11 +82,11 @@ RMSE:
     plt.show()
 
 
-<img src="png/rmse_violinplots_mouse.png" width="450"/>
+<img src="png/rmse_violinplots_mouse_kidney.png" width="450"/>
 
 CCC:
 
-    file = 'mouse/4000/pred'
+    file = 'mouse_kidney/4000/pred'
     file1_path = file + '/truth_data.txt'
     file2_path = file + '/prediction_res_4000.txt'
     
@@ -111,6 +111,6 @@ CCC:
     plt.show()
 
 
-<img src="png/mouse_scatter_plot_all_mouse.png" width="280"/>
+<img src="png/mouse_kidney_scatter_plot_all.png" width="280"/>
 
 
